@@ -40,6 +40,7 @@
   .lang-nav a.is-active, .lang-nav button.is-active { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
   .lang-badge { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
   h2 { font-size: 19px; margin: 24px 0 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+  main > section[id] { scroll-margin-top: 24px; }
   section > h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 4px; }
   p, ul { margin: 0 0 12px; }
   ul { padding-left: 20px; }
@@ -62,7 +63,7 @@
   </div>
 
   <h1 id="pageTitle">Privacy Policy</h1>
-  <p class="meta">App: <strong id="appNameMeta">Accordario Tuner</strong> (<code>it.accordario.tuner</code>) &middot; Developer: <strong>Lorenzo Zanini</strong> &middot; Last updated: 2026-12-22</p>
+  <p class="meta">App: <strong id="appNameMeta">Accordario Tuner</strong> (<code>it.accordario.tuner</code>) &middot; Developer: <strong>Lorenzo Zanini</strong> &middot; Last updated: 2026-12-27</p>
 
   <nav class="lang-nav" id="langNav" aria-label="Language">
     <a href="#en" data-lang="en">English</a>
@@ -83,21 +84,22 @@
   <section id="en" lang="en">
     <span class="lang-badge">English</span>
     <h2>1. Overview</h2>
-    <p><strong>Accordario Tuner</strong> is an offline chromatic and multi-instrument tuner (plucked strings, bowed strings, and transposing winds) with a by-ear synthesizer, drone generator, and pitch history graph. The app requires no account, contains no ads or tracking SDKs, and does not sell or share personal data.</p>
+    <p><strong>Accordario Tuner</strong> is an offline chromatic and multi-instrument tuner (plucked strings, bowed strings, and transposing winds) with a by-ear synthesizer, drone generator, and pitch history graph. The app requires no account, contains no ads or tracking SDKs, and does not sell personal data or collect data beyond what is strictly necessary for Google Play Billing, Pro license verification (section 4), and support emails you choose to send (section 7).</p>
     <h2>2. Data Collection &amp; Local Storage</h2>
-    <p>Accordario Tuner does <strong>not</strong> collect personal information and has no user accounts. All tuning, synthesis, and drone features run locally on your device. Network connections are limited to Google Play Billing (which checks product price and license status on startup and resume, including for free users) and the Pro verification/content refresh service described in section 4.</p>
+    <p>Accordario Tuner has no user accounts and does <strong>not</strong> collect personal data for advertising, analytics, or profiling. All tuning, synthesis, and drone features run locally on your device. Network connections are limited to Google Play Billing (which checks product price and license status on startup and resume, including for free users, together with Google Play Billing's internal technical diagnostics <code>datatransport</code> in section 5) and the Pro verification/content refresh service described in section 4.</p>
     <p>Preferences (theme, language, note naming system, hand orientation, selected instruments, custom tunings, capo, A4 calibration 415–466 Hz, vibration, pitch graph, and drone settings) stay strictly in local device storage. Settings export creates a local file chosen by you via the Android file picker; import reads only the file you pick. Reference sounds and drones are synthesized locally on-device.</p>
     <p><strong>Other Accordario apps:</strong> the “More Accordario apps” section in Settings checks locally on your device (via Android package visibility for the 4 other Accordario apps only) whether those apps are installed so it can show “Open” or “Google Play ↗”. This check never leaves your device.</p>
     <h2>3. Microphone Permission (<code>RECORD_AUDIO</code>)</h2>
-    <p>Microphone access is requested <strong>only</strong> when you actively press Start in Microphone mode. Audio is analyzed strictly in real time on your device to measure pitch.</p>
+    <p>Microphone access is requested <strong>only</strong> when you actively press Start in Microphone mode. Audio is analyzed strictly in real time on your device (in memory only) to measure pitch.</p>
     <div class="note"><strong>No recording or upload:</strong> Microphone audio is never recorded, saved, or sent over any network. You can revoke microphone access at any time and continue using the by-ear tuner and drone generator.</div>
     <h2>4. In-App Purchases (Google Play Billing)</h2>
-    <p>Accordario Tuner offers a single optional one-time purchase (<strong>Accordario Tuner Pro</strong>, product ID <code>accordario_tuner_pro</code>) processed by <strong>Google Play Billing</strong> under <a class="mail" href="https://policies.google.com/privacy">Google's Privacy Policy</a>. On startup and when returning to the app, Google Play Billing checks the localized price and purchase status (including for free users).</p>
-    <p><strong>Pro activation &amp; content updates:</strong> after purchase, the app sends the Google Play purchase token and a <strong>Google Play Integrity</strong> verdict to the developer's Firebase service (EU region) to verify purchase validity and app authenticity and download the encrypted Pro tuning catalog. This occurs on initial activation and again only when needed — for example after reinstalling, when an app update requires refreshed Pro content (retrying at most once per minute while online if cached content is outdated), or if the local Android Keystore key is reset. No name, email, or advertising ID is sent; the server retains only technical logs (including IP address) for up to 30 days.</p>
+    <p>Accordario Tuner offers a single optional one-time purchase (<strong>Accordario Tuner Pro</strong>, product ID <code>accordario_tuner_pro</code>) processed exclusively by <strong>Google Play Billing</strong> under <a class="mail" href="https://policies.google.com/privacy">Google's Privacy Policy</a>. On startup and when returning to the app, Google Play Billing checks the localized price and purchase status (including for free users).</p>
+    <p><strong>Pro activation &amp; content updates:</strong> after purchase, the app sends the Google Play purchase token and a cryptographic <strong>Google Play Integrity</strong> token to the developer's verification service on Google Firebase (Google Cloud, EU region). The service decrypts and verifies that token with Google solely to confirm purchase validity and app authenticity, then returns the encrypted Pro tuning catalog stored on your device. This occurs on initial activation and again only when needed — for example after reinstalling, when an app update requires refreshed Pro content (retrying at most once per minute while online if cached content is outdated), or if the local Android Keystore key is reset. No name, email, or advertising ID is sent; the server retains only technical logs (including IP address) for up to 30 days.</p>
     <h2>5. Other Permissions</h2>
     <ul>
-      <li><code>INTERNET</code>: Used by Google Play Billing to read pricing and check or restore purchases, and by the Pro verification/content update service in section 4.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: Manages local audio playback and focus for by-ear reference tones and continuous drones.</li>
+      <li><code>INTERNET</code>: Used by Google Play Billing to read pricing and check or restore purchases, and by the Pro verification/content update service in section 4. Accordario Tuner makes no other network connections of its own, aside from Google Play Billing's internal technical diagnostics (<code>datatransport</code>), handled by Google under Google's Privacy Policy.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> and <code>com.android.vending.BILLING</code>: Included automatically by the Google Play Billing Library to detect network availability and communicate with Google Play for in-app purchases and license checks.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: Manages local audio playback and focus for the microphone tuner, by-ear reference tones, and continuous drones.</li>
       <li><code>VIBRATE</code>: Optional haptic confirmation when a note or string is detected in tune.</li>
     </ul>
     <h2>6. Children's Privacy</h2>
@@ -105,7 +107,9 @@
     <h2>7. Support &amp; Contact</h2>
     <p>“Report a problem” opens your email app with a pre-filled draft containing app version, Android version, and device model; nothing is sent until you tap Send. Contact: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Your Rights (GDPR)</h2>
-    <p><strong>Data controller:</strong> Lorenzo Zanini, Italy — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Legal basis: contract performance and legitimate interest in fraud prevention (Art. 6(1)(b) and (f) GDPR). Retention: technical logs up to 30 days; support emails until resolved. You may request access, erasure, or lodge a complaint with the Italian Data Protection Authority (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) or your local authority.</p>
+    <p><strong>Data controller:</strong> Lorenzo Zanini, Italy — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
+    <p><strong>What and why:</strong> the only personal data processed are (a) the purchase token, cryptographic Play Integrity token (verified server-side with Google) and technical logs (including IP address) used to activate, verify/restore and update Pro content (contract performance and legitimate interest in fraud prevention, Art. 6(1)(b) and (f) GDPR); and (b) support emails you voluntarily send, used solely to reply (Art. 6(1)(b) and (f) GDPR). Retention: technical logs up to 30 days; support emails until resolved. No profiling or automated decision-making takes place.</p>
+    <p><strong>Recipients and transfers:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, EU region) for the Pro verification service; (ii) Google LLC for Google Play Billing and its internal technical diagnostics (<code>datatransport</code>); (iii) <strong>Proton AG</strong> (Switzerland, covered by the EU–Switzerland adequacy decision under Art. 45 GDPR) as the email provider for <code>lzsupportapp@protonmail.com</code> if you voluntarily send a support email. Any transfer to the US is covered by Google's Standard Contractual Clauses and the EU–US Data Privacy Framework. You may request access, rectification, erasure, or lodge a complaint with the Italian Data Protection Authority (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) or your local authority.</p>
   </section>
 
   <hr class="divider">
@@ -114,21 +118,22 @@
   <section id="it" lang="it">
     <span class="lang-badge">Italiano</span>
     <h2>1. Informazioni generali</h2>
-    <p><strong>Accordario Tuner</strong> è un accordatore offline cromatico e multi-strumento (corde pizzicate, archi e fiati traspositori) con sintetizzatore a orecchio, generatore di bordone e grafico dello storico intonazione. Non richiede registrazione, non mostra pubblicità né usa SDK di tracciamento e non vende né condivide dati personali.</p>
+    <p><strong>Accordario Tuner</strong> è un accordatore offline cromatico e multi-strumento (corde pizzicate, archi e fiati traspositori) con sintetizzatore a orecchio, generatore di bordone e grafico dello storico intonazione. Non richiede registrazione, non mostra pubblicità né usa SDK di tracciamento e non vende né raccoglie dati oltre a quanto strettamente necessario per Google Play Billing, la verifica della licenza Pro (sezione 4) e le eventuali email di assistenza inviate volontariamente (sezione 7).</p>
     <h2>2. Raccolta dati e archiviazione locale</h2>
-    <p>Accordario Tuner <strong>non</strong> raccoglie dati personali e non prevede account. Tutte le funzioni operano offline sul dispositivo. Le connessioni di rete si limitano a Google Play Billing (che controlla prezzo del prodotto e stato della licenza all'avvio e al ritorno nell'app, anche per gli utenti gratuiti) e al servizio di verifica/aggiornamento dei contenuti Pro descritto nella sezione 4.</p>
+    <p>Accordario Tuner non prevede account e <strong>non</strong> raccoglie dati personali a fini pubblicitari, analitici o di profilazione. Tutte le funzioni operano offline sul dispositivo. Le connessioni di rete si limitano a Google Play Billing (che controlla prezzo del prodotto e stato della licenza all'avvio e al ritorno nell'app, anche per gli utenti gratuiti, inclusa la diagnostica tecnica interna <code>datatransport</code> di cui alla sezione 5) e al servizio di verifica/aggiornamento dei contenuti Pro descritto nella sezione 4.</p>
     <p>Preferenze (tema, lingua, notazione, mano, strumenti scelti, accordature personalizzate, capotasto, diapason 415–466 Hz, vibrazione, storico intonazione e bordone) restano esclusivamente nella memoria locale. L'esportazione crea un file locale dove scegli tu tramite il selettore Android; l'importazione legge solo il file scelto. I toni di riferimento e i bordoni sono sintetizzati localmente sul dispositivo.</p>
     <p><strong>Altre app Accordario:</strong> la sezione “Altre app Accordario” nelle Impostazioni verifica solo localmente sul dispositivo (tramite visibilità pacchetti Android limitata alle altre 4 app Accordario) se tali app sono installate per mostrare “Apri” oppure “Google Play ↗”. Questo controllo non lascia mai il dispositivo.</p>
     <h2>3. Permesso Microfono (<code>RECORD_AUDIO</code>)</h2>
-    <p>L'accesso al microfono è richiesto <strong>solo</strong> quando avvii l'accordatore in modalità Microfono. L'audio è analizzato esclusivamente in tempo reale sul dispositivo.</p>
+    <p>L'accesso al microfono è richiesto <strong>solo</strong> quando avvii l'accordatore in modalità Microfono. L'audio è analizzato esclusivamente in tempo reale in memoria sul dispositivo.</p>
     <div class="note"><strong>Nessuna registrazione o invio:</strong> l'audio non viene mai registrato, salvato né trasmesso in rete. Puoi revocare il permesso in qualsiasi momento continuando a usare l'accordatore a orecchio e il bordone.</div>
     <h2>4. Acquisti In-App (Google Play Billing)</h2>
-    <p>Accordario Tuner offre un acquisto unico opzionale (<strong>Accordario Tuner Pro</strong>, ID prodotto <code>accordario_tuner_pro</code>) gestito da <strong>Google Play Billing</strong> secondo la <a class="mail" href="https://policies.google.com/privacy">Privacy Policy di Google</a>. All'avvio e al ritorno nell'app, Google Play Billing controlla il prezzo localizzato e lo stato degli acquisti (anche per gli utenti gratuiti).</p>
-    <p><strong>Attivazione e aggiornamenti di Pro:</strong> dopo l'acquisto, l'app invia il token d'acquisto e un verdetto <strong>Google Play Integrity</strong> al servizio Firebase dello sviluppatore (regione UE) per verificare acquisto e integrità e scaricare le accordature Pro cifrate sul dispositivo. Questa richiesta avviene alla prima attivazione e di nuovo solo quando necessario — ad esempio dopo una reinstallazione, quando un aggiornamento dell'app richiede contenuti Pro più recenti (riprovando al massimo una volta al minuto online se la cache è datata) o in caso di rigenerazione della chiave locale di Android Keystore. Nessun nome, email o ID pubblicitario viene inviato; il server conserva solo log tecnici (con indirizzo IP) per un massimo di 30 giorni.</p>
+    <p>Accordario Tuner offre un acquisto unico opzionale (<strong>Accordario Tuner Pro</strong>, ID prodotto <code>accordario_tuner_pro</code>) gestito esclusivamente da <strong>Google Play Billing</strong> secondo la <a class="mail" href="https://policies.google.com/privacy">Privacy Policy di Google</a>. All'avvio e al ritorno nell'app, Google Play Billing controlla il prezzo localizzato e lo stato degli acquisti (anche per gli utenti gratuiti).</p>
+    <p><strong>Attivazione e aggiornamenti di Pro:</strong> dopo l'acquisto, l'app invia il token d'acquisto rilasciato da Google Play e un token crittografico <strong>Google Play Integrity</strong> al servizio di verifica dello sviluppatore su Google Firebase (Google Cloud, regione UE). Il servizio decifra e verifica tale token con Google soltanto per confermare la validità dell'acquisto e l'autenticità dell'app, poi restituisce le accordature Pro salvate cifrate sul dispositivo. Questa richiesta avviene alla prima attivazione e di nuovo solo quando necessario — ad esempio dopo una reinstallazione, quando un aggiornamento dell'app richiede contenuti Pro più recenti (riprovando al massimo una volta al minuto online se la cache è datata) o in caso di rigenerazione della chiave locale di Android Keystore. Nessun nome, email o ID pubblicitario viene inviato; il server conserva solo log tecnici (con indirizzo IP) per un massimo di 30 giorni.</p>
     <h2>5. Altri permessi</h2>
     <ul>
-      <li><code>INTERNET</code>: utilizzato da Google Play Billing per leggere il prezzo e verificare/ripristinare l'acquisto Pro, e per l'attivazione o l'aggiornamento dei contenuti Pro (sezione 4).</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: gestisce riproduzione locale e focus audio per i suoni a orecchio e il bordone.</li>
+      <li><code>INTERNET</code>: utilizzato da Google Play Billing per leggere il prezzo e verificare/ripristinare l'acquisto Pro, e per l'attivazione o l'aggiornamento dei contenuti Pro (sezione 4). Accordario Tuner non effettua altre connessioni di rete proprie, fatta eccezione per la diagnostica tecnica interna della libreria Google Play Billing (<code>datatransport</code>), gestita da Google secondo la Privacy Policy di Google.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> e <code>com.android.vending.BILLING</code>: inclusi automaticamente dalla libreria Google Play Billing per rilevare lo stato della connessione e comunicare con Google Play per gli acquisti in-app e la verifica della licenza.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: gestisce riproduzione locale e focus audio per accordatore microfono, suoni a orecchio e bordone.</li>
       <li><code>VIBRATE</code>: feedback aptico opzionale quando una nota o corda risulta intonata.</li>
     </ul>
     <h2>6. Privacy dei minori</h2>
@@ -136,7 +141,9 @@
     <h2>7. Supporto e contatti</h2>
     <p>“Segnala un problema” apre la tua app email con una bozza precompilata (versione app, Android e modello); nulla parte senza il tuo invio. Contatto: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Diritti dell'utente (GDPR)</h2>
-    <p><strong>Titolare del trattamento:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base giuridica: esecuzione del contratto e legittimo interesse antifrode (art. 6(1)(b) e (f) GDPR). Conservazione: log tecnici max 30 giorni; email fino a chiusura della richiesta. Puoi esercitare i diritti GDPR o proporre reclamo al Garante per la protezione dei dati personali (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>).</p>
+    <p><strong>Titolare del trattamento:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
+    <p><strong>Quali dati e perché:</strong> gli unici dati personali trattati sono (a) il token di acquisto, il token crittografico Play Integrity (verificato lato server con Google) e i log tecnici (compreso l'indirizzo IP) usati per attivare, verificare/ripristinare e aggiornare i contenuti Pro (esecuzione del contratto e legittimo interesse antifrode, art. 6(1)(b) e (f) GDPR); e (b) le email di assistenza inviate volontariamente, usate solo per risponderti (art. 6(1)(b) e (f) GDPR). Conservazione: log tecnici max 30 giorni; email fino a chiusura della richiesta. Nessuna profilazione né decisione automatizzata.</p>
+    <p><strong>Destinatari e trasferimenti:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, regione UE) per il servizio di verifica Pro; (ii) Google LLC per Google Play Billing e la sua diagnostica tecnica interna (<code>datatransport</code>); (iii) <strong>Proton AG</strong> (Svizzera, coperta dalla decisione di adeguatezza UE–Svizzera ai sensi dell'art. 45 GDPR) quale fornitore email di <code>lzsupportapp@protonmail.com</code> solo quando invii volontariamente un'email di assistenza. Eventuali trasferimenti verso gli USA sono coperti dalle Clausole Contrattuali Standard di Google e dal Data Privacy Framework UE–USA. Puoi esercitare i diritti GDPR o proporre reclamo al Garante per la protezione dei dati personali (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>).</p>
   </section>
 
   <hr class="divider">
@@ -147,17 +154,18 @@
     <h2>1. Información general</h2>
     <p><strong>Accordario Tuner</strong> es un afinador offline cromático y multiinstrumento (cuerda pulsada, arco y viento) con tono de oído, bordón continuo y gráfico de afinación. Sin registro, sin anuncios ni seguimiento.</p>
     <h2>2. Datos y almacenamiento local</h2>
-    <p>No recopilamos datos personales. Las conexiones de red se limitan a Google Play Billing (que comprueba el precio y el estado de la licencia al iniciar y reanudar la app, incluso para usuarios gratuitos) y al servicio de verificación/actualización de Pro descrito en la sección 4. Todas las preferencias (tema, idioma, notación, afinaciones personalizadas, cejilla, diapasón 415–466 Hz, vibración, gráfico y bordón) permanecen en tu dispositivo. La exportación crea un archivo local donde elijas. Los sonidos de referencia se sintetizan localmente.</p>
+    <p>No recopilamos datos personales para publicidad, análisis ni perfilado. Las conexiones de red se limitan a Google Play Billing (que comprueba el precio y el estado de la licencia al iniciar y reanudar la app, incluso para usuarios gratuitos, junto con sus diagnósticos técnicos internos <code>datatransport</code> de la sección 5) y al servicio de verificación/actualización de Pro descrito en la sección 4. Todas las preferencias (tema, idioma, notación, afinaciones personalizadas, cejilla, diapasón 415–466 Hz, vibración, gráfico y bordón) permanecen en tu dispositivo. La exportación crea un archivo local donde elijas. Los sonidos de referencia se sintetizan localmente.</p>
     <p><strong>Otras apps de Accordario:</strong> la sección «Más apps de Accordario» en Ajustes comprueba únicamente en local (mediante visibilidad de paquetes de Android limitada a las otras 4 apps de Accordario) si están instaladas para mostrar «Abrir» o «Google Play ↗». Esta comprobación nunca sale de tu dispositivo.</p>
     <h2>3. Micrófono (<code>RECORD_AUDIO</code>)</h2>
-    <p>Se solicita <strong>solo</strong> al iniciar el afinador con micrófono. El audio se analiza únicamente en tiempo real en el dispositivo.</p>
+    <p>Se solicita <strong>solo</strong> al iniciar el afinador con micrófono. El audio se analiza únicamente en tiempo real en memoria en el dispositivo.</p>
     <div class="note"><strong>Sin grabación ni envío:</strong> el audio nunca se graba ni se transmite por red.</div>
     <h2>4. Compras integradas</h2>
-    <p>Compra única opcional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) mediante <strong>Google Play Billing</strong> según la <a class="mail" href="https://policies.google.com/privacy">Política de Privacidad de Google</a>. Al iniciar y volver a la app, Google Play Billing consulta el precio localizado y el estado de la compra (incluso para usuarios gratuitos). Para activar Pro —y de nuevo solo cuando sea necesario, por ejemplo tras reinstalar, al actualizar los contenidos Pro (reintentando como máximo una vez por minuto con conexión si la caché está desactualizada) o si se restablece el Keystore de Android— se envía el token de compra y <strong>Play Integrity</strong> al servicio Firebase (UE) para descargar las afinaciones Pro cifradas; sin nombre ni correo. El servidor guarda solo registros técnicos (con IP) hasta 30 días.</p>
+    <p>Compra única opcional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) mediante <strong>Google Play Billing</strong> según la <a class="mail" href="https://policies.google.com/privacy">Política de Privacidad de Google</a>. Al iniciar y volver a la app, Google Play Billing consulta el precio localizado y el estado de la compra (incluso para usuarios gratuitos). Para activar Pro —y de nuevo solo cuando sea necesario, por ejemplo tras reinstalar, al actualizar los contenidos Pro (reintentando como máximo una vez por minuto con conexión si la caché está desactualizada) o si se restablece el Keystore de Android— la app envía el token de compra y un token criptográfico de <strong>Google Play Integrity</strong> al servicio Firebase (Google Cloud, región UE), que lo descifra y verifica con Google para descargar las afinaciones Pro cifradas; sin nombre ni correo. El servidor guarda solo registros técnicos (con IP) hasta 30 días.</p>
     <h2>5. Otros permisos</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (precio, compra y restauración) y activación/actualización de Pro.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: gestión de audio local para tonos de oído y bordón.</li>
+      <li><code>INTERNET</code>: Google Play Billing (precio, compra y restauración) y activación/actualización de Pro, salvo los diagnósticos técnicos internos de Google Play Billing (<code>datatransport</code>), gestionados por Google conforme a su Política de Privacidad.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> y <code>com.android.vending.BILLING</code>: incluidos automáticamente por Google Play Billing para detectar el estado de la red y comunicarse con Google Play.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: gestión de audio y foco local para afinador con micrófono, tonos de oído y bordón.</li>
       <li><code>VIBRATE</code>: vibración opcional al alcanzar la afinación exacta.</li>
     </ul>
     <h2>6. Privacidad de menores</h2>
@@ -165,7 +173,8 @@
     <h2>7. Soporte y contacto</h2>
     <p>«Informar de un problema» abre tu app de correo con un borrador precompilado (versión de la app, versión de Android y modelo de dispositivo); nada se envía hasta que pulses Enviar. Contacto: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Tus derechos (RGPD)</h2>
-    <p><strong>Responsable del tratamiento:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base jurídica: ejecución del contrato e interés legítimo en la prevención del fraude (art. 6(1)(b) y (f) RGPD). Conservación: registros técnicos hasta 30 días; correos de soporte hasta resolver la consulta. Puedes solicitar acceso o supresión, o reclamar ante la autoridad italiana Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) o tu autoridad local.</p>
+    <p><strong>Responsable del tratamiento:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base jurídica: ejecución del contrato e interés legítimo en la prevención del fraude (art. 6(1)(b) y (f) RGPD) para el token de compra, token criptográfico Play Integrity (verificado en el servidor con Google), registros técnicos (hasta 30 días) y correos de soporte (hasta resolver la consulta).</p>
+    <p><strong>Destinatarios y transferencias:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, UE); (ii) Google LLC para Google Play Billing y <code>datatransport</code>; (iii) <strong>Proton AG</strong> (Suiza, decisión de adecuación UE–Suiza, art. 45 RGPD) como proveedor de <code>lzsupportapp@protonmail.com</code> solo si envías un correo de soporte. Transferencias a EE. UU. cubiertas por SCC de Google y EU–US DPF. Puedes solicitar acceso o supresión, o reclamar ante el Garante italiano (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) o tu autoridad local.</p>
   </section>
 
   <hr class="divider">
@@ -176,17 +185,18 @@
     <h2>1. Présentation</h2>
     <p><strong>Accordario Tuner</strong> est un accordeur hors ligne chromatique et multi-instruments (cordes pincées, archets et vents transpositeurs) avec écoute à l’oreille, bourdon continu et graphe d’intonation. Sans compte, sans publicité et sans suivi.</p>
     <h2>2. Stockage local</h2>
-    <p>Aucune donnée personnelle collectée. Les connexions réseau se limitent à Google Play Billing (qui vérifie le prix et le statut de licence au démarrage et à la reprise, y compris pour les utilisateurs gratuits) et au service de vérification/mise à jour Pro décrit à la section 4. Vos préférences (thème, langue, notation, accordages personnalisés, capodastre, diapason 415–466 Hz, vibration, graphe et bourdon) restent sur votre appareil. Les sons de référence sont synthétisés localement.</p>
+    <p>Aucune donnée personnelle collectée à des fins publicitaires, analytiques ou de profilage. Les connexions réseau se limitent à Google Play Billing (qui vérifie le prix et le statut de licence au démarrage et à la reprise, y compris pour les utilisateurs gratuits, ainsi que ses diagnostics techniques internes <code>datatransport</code> décrits à la section 5) et au service de vérification/mise à jour Pro décrit à la section 4. Vos préférences (thème, langue, notation, accordages personnalisés, capodastre, diapason 415–466 Hz, vibration, graphe et bourdon) restent sur votre appareil. Les sons de référence sont synthétisés localement.</p>
     <p><strong>Autres apps Accordario :</strong> la section « Autres apps Accordario » dans les Paramètres vérifie uniquement en local (via la visibilité des paquets Android limitée aux 4 autres apps Accordario) si ces apps sont installées afin d'afficher « Ouvrir » ou « Google Play ↗ ». Cette vérification ne quitte jamais votre appareil.</p>
     <h2>3. Microphone (<code>RECORD_AUDIO</code>)</h2>
-    <p>Demandé <strong>uniquement</strong> lorsque vous activez le mode Microphone. L’audio est analysé uniquement en temps réel sur l’appareil.</p>
+    <p>Demandé <strong>uniquement</strong> lorsque vous activez le mode Microphone. L’audio est analysé uniquement en temps réel en mémoire sur l’appareil.</p>
     <div class="note"><strong>Aucun enregistrement ni envoi :</strong> l’audio n’est jamais enregistré ni transmis sur Internet.</div>
     <h2>4. Achats intégrés</h2>
-    <p>Achat unique optionnel <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) géré par <strong>Google Play Billing</strong> selon la <a class="mail" href="https://policies.google.com/privacy">Politique de confidentialité de Google</a>. Au démarrage et à la reprise, Google Play Billing vérifie le prix localisé et le statut d’achat (y compris pour les utilisateurs gratuits). Pour activer Pro — et de nouveau uniquement si nécessaire (réinstallation, mise à jour des contenus Pro avec au plus une nouvelle tentative par minute en ligne si le cache est obsolète, ou réinitialisation du Keystore Android) — le jeton d’achat et le verdict <strong>Play Integrity</strong> sont vérifiés sur Firebase (UE) afin de télécharger les accordages Pro chiffrés ; journaux techniques (IP incluse) conservés 30 jours maximum.</p>
+    <p>Achat unique optionnel <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) géré par <strong>Google Play Billing</strong> selon la <a class="mail" href="https://policies.google.com/privacy">Politique de confidentialité de Google</a>. Au démarrage et à la reprise, Google Play Billing vérifie le prix localisé et le statut d’achat (y compris pour les utilisateurs gratuits). Pour activer Pro — et de nouveau uniquement si nécessaire (réinstallation, mise à jour des contenus Pro avec au plus une nouvelle tentative par minute en ligne si le cache est obsolète, ou réinitialisation du Keystore Android) — l'app envoie le jeton d’achat et un jeton cryptographique <strong>Google Play Integrity</strong> au service Firebase (Google Cloud, UE), qui le déchiffre et le vérifie auprès de Google afin de télécharger les accordages Pro chiffrés ; journaux techniques (IP incluse) conservés 30 jours maximum.</p>
     <h2>5. Autres autorisations</h2>
     <ul>
-      <li><code>INTERNET</code> : Google Play Billing (prix, achat et restauration) et activation/mise à jour de Pro.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code> : gestion audio locale pour les sons à l’oreille et le bourdon.</li>
+      <li><code>INTERNET</code> : Google Play Billing (prix, achat et restauration) et activation/mise à jour de Pro, à l'exception des diagnostics techniques internes de Google Play Billing (<code>datatransport</code>), gérés par Google selon sa Politique de confidentialité.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> et <code>com.android.vending.BILLING</code> : inclus automatiquement par Google Play Billing pour détecter l'état du réseau et communiquer avec Google Play.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code> : gestion audio et focus local pour l'accordeur micro, les sons à l’oreille et le bourdon.</li>
       <li><code>VIBRATE</code> : retour haptique optionnel lorsque la note est juste.</li>
     </ul>
     <h2>6. Enfants</h2>
@@ -194,7 +204,8 @@
     <h2>7. Assistance et contact</h2>
     <p>« Signaler un problème » ouvre votre application e-mail avec un brouillon prérempli (version de l'app, version d'Android et modèle d'appareil) ; rien n'est envoyé tant que vous n'appuyez pas sur Envoyer. Contact : <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Vos droits (RGPD)</h2>
-    <p><strong>Responsable du traitement :</strong> Lorenzo Zanini, Italie — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base légale : exécution du contrat et intérêt légitime de prévention de la fraude (art. 6(1)(b) et (f) RGPD). Conservation : journaux techniques jusqu'à 30 jours ; e-mails d'assistance jusqu'à résolution de la demande. Vous pouvez demander l'accès ou l'effacement, ou déposer une réclamation auprès du Garante italien (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) ou de votre autorité nationale.</p>
+    <p><strong>Responsable du traitement :</strong> Lorenzo Zanini, Italie — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base légale : exécution du contrat et intérêt légitime de prévention de la fraude (art. 6(1)(b) et (f) RGPD) pour le jeton d'achat, le jeton cryptographique Play Integrity (vérifié côté serveur auprès de Google), les journaux techniques (jusqu'à 30 jours) et les e-mails d'assistance (jusqu'à résolution).</p>
+    <p><strong>Destinataires et transferts :</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, UE) ; (ii) Google LLC pour Google Play Billing et <code>datatransport</code> ; (iii) <strong>Proton AG</strong> (Suisse, décision d'adéquation UE–Suisse, art. 45 RGPD) en tant que fournisseur de <code>lzsupportapp@protonmail.com</code> uniquement si vous envoyez un e-mail d'assistance. Transferts vers les États-Unis couverts par les CCT de Google et le DPF UE–États-Unis. Vous pouvez demander l'accès ou l'effacement, ou déposer une réclamation auprès du Garante italien (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) ou de votre autorité nationale.</p>
   </section>
 
   <hr class="divider">
@@ -205,17 +216,18 @@
     <h2>1. Visão geral</h2>
     <p><strong>Accordario Tuner</strong> é um afinador offline cromático e multi-instrumentos (cordas dedilhadas, arco e sopros) com referência de ouvido, bordão contínuo e gráfico de afinação. Sem cadastro, sem anúncios e sem rastreamento.</p>
     <h2>2. Armazenamento local</h2>
-    <p>Nenhum dado pessoal é coletado. As conexões de rede limitam-se ao Google Play Billing (que consulta preço e status da licença ao abrir e retomar o app, inclusive para usuários gratuitos) e ao serviço de verificação/atualização do Pro descrito na seção 4. Todas as preferências (tema, idioma, notação, afinações personalizadas, capotraste, diapasão 415–466 Hz, vibração, gráfico e bordão) ficam apenas no dispositivo. Os sons são sintetizados localmente.</p>
+    <p>Nenhum dado pessoal é coletado para publicidade, análise ou criação de perfis. As conexões de rede limitam-se ao Google Play Billing (que consulta preço e status da licença ao abrir e retomar o app, inclusive para usuários gratuitos, juntamente com seus diagnósticos técnicos internos <code>datatransport</code> na seção 5) e ao serviço de verificação/atualização do Pro descrito na seção 4. Todas as preferências (tema, idioma, notação, afinações personalizadas, capotraste, diapasão 415–466 Hz, vibração, gráfico e bordão) ficam apenas no dispositivo. Os sons são sintetizados localmente.</p>
     <p><strong>Outros apps Accordario:</strong> a seção “Mais apps Accordario” nas Configurações verifica apenas localmente (via visibilidade de pacotes Android restrita aos outros 4 apps Accordario) se eles estão instalados para exibir “Abrir” ou “Google Play ↗”. Essa verificação nunca sai do dispositivo.</p>
     <h2>3. Microfone (<code>RECORD_AUDIO</code>)</h2>
-    <p>Solicitado <strong>apenas</strong> ao iniciar o afinador por microfone. O áudio é analisado somente em tempo real no aparelho.</p>
+    <p>Solicitado <strong>apenas</strong> ao iniciar o afinador por microfone. O áudio é analisado somente em tempo real na memória do aparelho.</p>
     <div class="note"><strong>Sem gravação ou envio:</strong> o áudio nunca é gravado nem enviado pela rede.</div>
     <h2>4. Compras no app</h2>
-    <p>Compra única opcional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) processada pelo <strong>Google Play Billing</strong> conforme a <a class="mail" href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Ao abrir e retomar o app, o Google Play Billing consulta o preço localizado e o status da compra (inclusive para usuários gratuitos). Para ativar o Pro — e novamente apenas quando necessário (reinstalação, atualização do conteúdo Pro com nova tentativa no máximo uma vez por minuto online se o cache estiver desatualizado, ou redefinição do Android Keystore) — o app envia o token de compra e o <strong>Play Integrity</strong> ao serviço Firebase (UE) para baixar as afinações Pro criptografadas; o servidor mantém apenas logs técnicos (com IP) por até 30 dias.</p>
+    <p>Compra única opcional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) processada pelo <strong>Google Play Billing</strong> conforme a <a class="mail" href="https://policies.google.com/privacy">Política de Privacidade do Google</a>. Ao abrir e retomar o app, o Google Play Billing consulta o preço localizado e o status da compra (inclusive para usuários gratuitos). Para ativar o Pro — e novamente apenas quando necessário (reinstalação, atualização do conteúdo Pro com nova tentativa no máximo uma vez por minuto online se o cache estiver desatualizado, ou redefinição do Android Keystore) — o app envia o token de compra e um token criptográfico do <strong>Google Play Integrity</strong> ao serviço Firebase (Google Cloud, UE), que o descriptografa e verifica junto ao Google para baixar as afinações Pro criptografadas; o servidor mantém apenas logs técnicos (com IP) por até 30 dias.</p>
     <h2>5. Outras permissões</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (preço, compra e restauração) e ativação/atualização do Pro.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: controle de áudio local para tons de ouvido e bordão.</li>
+      <li><code>INTERNET</code>: Google Play Billing (preço, compra e restauração) e ativação/atualização do Pro, exceto os diagnósticos técnicos internos do Google Play Billing (<code>datatransport</code>), tratados pelo Google conforme sua Política de Privacidade.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> e <code>com.android.vending.BILLING</code>: incluídas automaticamente pelo Google Play Billing para detectar a rede e se comunicar com o Google Play.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: controle de áudio e foco local para afinador por microfone, tons de ouvido e bordão.</li>
       <li><code>VIBRATE</code>: vibração opcional quando a nota está afinada.</li>
     </ul>
     <h2>6. Crianças</h2>
@@ -223,7 +235,8 @@
     <h2>7. Suporte e contato</h2>
     <p>“Relatar um problema” abre seu aplicativo de e-mail com um rascunho preenchido (versão do app, versão do Android e modelo do aparelho); nada é enviado até você tocar em Enviar. Contato: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Seus direitos (GDPR)</h2>
-    <p><strong>Controlador de dados:</strong> Lorenzo Zanini, Itália — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base legal: execução de contrato e interesse legítimo na prevenção a fraudes (Art. 6(1)(b) e (f) GDPR). Retenção: logs técnicos por até 30 dias; e-mails de suporte até a resolução da solicitação. Você pode solicitar acesso ou exclusão, ou apresentar reclamação ao Garante italiano (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) ou à autoridade local.</p>
+    <p><strong>Controlador de dados:</strong> Lorenzo Zanini, Itália — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Base legal: execução de contrato e interesse legítimo na prevenção a fraudes (Art. 6(1)(b) e (f) GDPR) para o token de compra, token criptográfico Play Integrity (verificado no servidor junto ao Google), logs técnicos (até 30 dias) e e-mails de suporte (até resolução).</p>
+    <p><strong>Destinatários e transferências:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, UE); (ii) Google LLC para Google Play Billing e <code>datatransport</code>; (iii) <strong>Proton AG</strong> (Suíça, decisão de adequação UE–Suíça, art. 45 GDPR) como provedor de <code>lzsupportapp@protonmail.com</code> apenas se você enviar um e-mail de suporte. Transferências aos EUA cobertas por SCC do Google e EU–US DPF. Você pode solicitar acesso ou exclusão, ou apresentar reclamação ao Garante italiano (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) ou à autoridade local.</p>
   </section>
 
   <hr class="divider">
@@ -234,17 +247,18 @@
     <h2>1. Überblick</h2>
     <p><strong>Accordario Tuner</strong> ist ein Offline-Stimmgerät (chromatisch, Zupfinstrumente, Streicher und Bläser) mit Referenzton nach Gehör, Bordun-Generator und Tonhöhenkurve. Kein Konto, keine Werbung, kein Tracking.</p>
     <h2>2. Lokale Speicherung</h2>
-    <p>Es werden keine personenbezogenen Daten erhoben. Netzwerkverbindungen beschränken sich auf Google Play Billing (das beim Start und beim Fortsetzen Preis und Lizenzstatus prüft, auch bei kostenloser Nutzung) sowie den in Abschnitt 4 beschriebenen Pro-Prüf- und Aktualisierungsdienst. Einstellungen (Design, Sprache, Notennamen, eigene Stimmungen, Kapodaster, Kammerton 415–466 Hz, Vibration, Kurve und Bordun) bleiben ausschließlich auf deinem Gerät. Referenztöne werden lokal synthetisiert.</p>
+    <p>Es werden keine personenbezogenen Daten für Werbung, Analysen oder Profiling erhoben. Netzwerkverbindungen beschränken sich auf Google Play Billing (das beim Start und beim Fortsetzen Preis und Lizenzstatus prüft, auch bei kostenloser Nutzung, samt der internen technischen Diagnose <code>datatransport</code> in Abschnitt 5) sowie den in Abschnitt 4 beschriebenen Pro-Prüf- und Aktualisierungsdienst. Einstellungen (Design, Sprache, Notennamen, eigene Stimmungen, Kapodaster, Kammerton 415–466 Hz, Vibration, Kurve und Bordun) bleiben ausschließlich auf deinem Gerät. Referenztöne werden lokal synthetisiert.</p>
     <p><strong>Weitere Accordario-Apps:</strong> Der Bereich „Weitere Accordario-Apps“ in den Einstellungen prüft ausschließlich lokal (über die Android-Paketsichtbarkeit für die 4 anderen Accordario-Apps), ob diese installiert sind, um „Öffnen“ oder „Google Play ↗“ anzuzeigen. Diese Prüfung verlässt niemals dein Gerät.</p>
     <h2>3. Mikrofon (<code>RECORD_AUDIO</code>)</h2>
-    <p>Wird <strong>nur</strong> beim Starten des Mikrofon-Stimmgeräts angefragt und ausschließlich lokal in Echtzeit analysiert.</p>
+    <p>Wird <strong>nur</strong> beim Starten des Mikrofon-Stimmgeräts angefragt und ausschließlich lokal in Echtzeit im Arbeitsspeicher analysiert.</p>
     <div class="note"><strong>Keine Aufzeichnung oder Übertragung:</strong> Mikrofon-Audio wird niemals gespeichert oder versendet.</div>
     <h2>4. In-App-Käufe</h2>
-    <p>Einmaliger optionaler Kauf <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) über <strong>Google Play Billing</strong> gemäß der <a class="mail" href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Beim Start und beim Fortsetzen fragt Google Play Billing den lokalen Preis und den Kaufstatus ab (auch bei kostenloser Nutzung). Zur Pro-Aktivierung — und erneut nur bei Bedarf (Neuinstallation, Inhaltsupdates mit höchstens einem neuen Versuch pro Minute online bei veraltetem Cache, oder Zurücksetzung des lokalen Android Keystore) — werden Kauf-Token und <strong>Play Integrity</strong> an den Firebase-Dienst (EU) gesendet, um die Pro-Stimmungen verschlüsselt herunterzuladen; technische Protokolle (inkl. IP) werden maximal 30 Tage gespeichert.</p>
+    <p>Einmaliger optionaler Kauf <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) über <strong>Google Play Billing</strong> gemäß der <a class="mail" href="https://policies.google.com/privacy">Datenschutzerklärung von Google</a>. Beim Start und beim Fortsetzen fragt Google Play Billing den lokalen Preis und den Kaufstatus ab (auch bei kostenloser Nutzung). Zur Pro-Aktivierung — und erneut nur bei Bedarf (Neuinstallation, Inhaltsupdates mit höchstens einem neuen Versuch pro Minute online bei veraltetem Cache, oder Zurücksetzung des lokalen Android Keystore) — werden das Kauf-Token und ein kryptografisches <strong>Google Play Integrity</strong>-Token an den Firebase-Dienst (Google Cloud, EU) gesendet, dort bei Google entschlüsselt und geprüft, um die Pro-Stimmungen verschlüsselt herunterzuladen; technische Protokolle (inkl. IP) werden maximal 30 Tage gespeichert.</p>
     <h2>5. Weitere Berechtigungen</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (Preisabfrage, Kauf und Wiederherstellung) sowie Pro-Aktivierung und Inhaltsupdates.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: Lokale Audiosteuerung für Referenztöne und Bordun.</li>
+      <li><code>INTERNET</code>: Google Play Billing (Preisabfrage, Kauf und Wiederherstellung) sowie Pro-Aktivierung und Inhaltsupdates, abgesehen von der internen technischen Diagnose von Google Play Billing (<code>datatransport</code>), die von Google gemäß dessen Datenschutzerklärung verarbeitet wird.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> und <code>com.android.vending.BILLING</code>: automatisch von Google Play Billing eingebunden, um den Netzwerkstatus zu erkennen und mit Google Play zu kommunizieren.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: Lokale Audiosteuerung und Audiofokus für Mikrofon-Stimmgerät, Referenztöne und Bordun.</li>
       <li><code>VIBRATE</code>: Optionale Vibration bei exakt gestimmtem Ton.</li>
     </ul>
     <h2>6. Kinder</h2>
@@ -252,7 +266,8 @@
     <h2>7. Support &amp; Kontakt</h2>
     <p>„Problem melden“ öffnet deine E-Mail-App mit einem vorausgefüllten Entwurf (App-Version, Android-Version und Gerätemodell); nichts wird gesendet, bevor du auf Senden tippst. Kontakt: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Deine Rechte (DSGVO)</h2>
-    <p><strong>Verantwortlicher:</strong> Lorenzo Zanini, Italien — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Rechtsgrundlage: Vertragserfüllung und berechtigtes Interesse an der Betrugsprävention (Art. 6(1)(b) und (f) DSGVO). Speicherdauer: technische Logs max. 30 Tage; Support-E-Mails bis zur Erledigung. Du kannst Auskunft oder Löschung verlangen sowie Beschwerde beim italienischen Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) oder deiner zuständigen Aufsichtsbehörde einlegen.</p>
+    <p><strong>Verantwortlicher:</strong> Lorenzo Zanini, Italien — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Rechtsgrundlage: Vertragserfüllung und berechtigtes Interesse an der Betrugsprävention (Art. 6(1)(b) und (f) DSGVO) für Kauf-Token, kryptografisches Play-Integrity-Token (serverseitig bei Google geprüft), technische Logs (max. 30 Tage) und Support-E-Mails (bis zur Erledigung).</p>
+    <p><strong>Empfänger und Übermittlungen:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, EU); (ii) Google LLC für Google Play Billing und <code>datatransport</code>; (iii) <strong>Proton AG</strong> (Schweiz, EU–Schweiz-Angemessenheitsbeschluss nach Art. 45 DSGVO) als E-Mail-Anbieter für <code>lzsupportapp@protonmail.com</code> nur bei freiwilliger Support-E-Mail. USA-Übermittlungen durch Google-SCC und EU–US DPF abgesichert. Du kannst Auskunft oder Löschung verlangen sowie Beschwerde beim italienischen Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) oder deiner Aufsichtsbehörde einlegen.</p>
   </section>
 
   <hr class="divider">
@@ -263,17 +278,18 @@
     <h2>1. 概要</h2>
     <p><strong>Accordario Tuner</strong> は、クロマチック・撥弦・擦弦・管楽器に対応したオフラインチューナー（基準音合成・ドローン・音程グラフ搭載）です。登録・広告・追跡は一切ありません。</p>
     <h2>2. データ収集とローカル保存</h2>
-    <p>個人情報は収集しません。ネットワーク通信は Google Play Billing（無料ユーザーを含め、起動・再開時に価格と購入状態を確認）と、セクション 4 の Pro 認証・コンテンツ更新のみに限られます。すべての設定（テーマ、言語、音名表記、カスタム調弦、カポ、基準ピッチ 415–466 Hz、バイブ、グラフ、ドローン）は端末内のみに保存されます。基準音は端末内で合成されます。</p>
+    <p>広告・解析・プロファイリング目的の個人情報は収集しません。ネットワーク通信は Google Play Billing（無料ユーザーを含め、起動・再開時に価格と購入状態を確認、およびセクション 5 の内部技術診断 <code>datatransport</code>）と、セクション 4 の Pro 認証・コンテンツ更新のみに限られます。すべての設定（テーマ、言語、音名表記、カスタム調弦、カポ、基準ピッチ 415–466 Hz、バイブ、グラフ、ドローン）は端末内のみに保存されます。基準音は端末内で合成されます。</p>
     <p><strong>その他の Accordario アプリ：</strong>設定内の「その他の Accordario アプリ」は、端末内のみで他の4つの Accordario アプリのインストール状態を確認し、「開く」または「Google Play ↗」を表示します。この確認結果が外部に送信されることはありません。</p>
     <h2>3. マイク権限 (<code>RECORD_AUDIO</code>)</h2>
-    <p>マイクモードを開始したときに<strong>のみ</strong>要求され、音程検出のため端末内でリアルタイム解析されます。</p>
+    <p>マイクモードを開始したときに<strong>のみ</strong>要求され、音程検出のため端末内メモリのみでリアルタイム解析されます。</p>
     <div class="note"><strong>録音・送信なし：</strong> マイク音声は保存も外部送信もされません。</div>
     <h2>4. アプリ内課金</h2>
-    <p>買い切りオプション <strong>Accordario Tuner Pro</strong>（<code>accordario_tuner_pro</code>）は <a class="mail" href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>に基づき <strong>Google Play Billing</strong> で処理されます。起動・再開時には無料ユーザーを含め価格と購入状態を確認します。Pro 有効化時および必要なとき（再インストール、Pro コンテンツ更新［古いキャッシュ時はオンラインで最大1分に1回再試行］、または Android Keystore リセット時）に購入トークンと <strong>Play Integrity</strong> を Firebase（EU）へ送信し、暗号化された Pro チューニングデータを取得します。技術ログ（IP含む）は最大30日間保持されます。</p>
+    <p>買い切りオプション <strong>Accordario Tuner Pro</strong>（<code>accordario_tuner_pro</code>）は <a class="mail" href="https://policies.google.com/privacy">Google のプライバシーポリシー</a>に基づき <strong>Google Play Billing</strong> で処理されます。起動・再開時には無料ユーザーを含め価格と購入状態を確認します。Pro 有効化時および必要なとき（再インストール、Pro コンテンツ更新［古いキャッシュ時はオンラインで最大1分に1回再試行］、または Android Keystore リセット時）に購入トークンと <strong>Google Play Integrity</strong> の暗号化トークンを Firebase（Google Cloud、EU リージョン）へ送信し、サーバー側で Google により復号・検証したうえで暗号化された Pro チューニングデータを取得します。技術ログ（IP含む）は最大30日間保持されます。</p>
     <h2>5. その他の権限</h2>
     <ul>
-      <li><code>INTERNET</code>：Google Play Billing（価格取得・購入・復元）および Pro 有効化・更新に使用。</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>：基準音・ドローン再生時のローカル音声制御。</li>
+      <li><code>INTERNET</code>：Google Play Billing（価格取得・購入・復元）および Pro 有効化・更新に使用（Google Play Billing ライブラリ内部の技術診断 <code>datatransport</code> を除く。Google のプライバシーポリシーに従って処理されます）。</li>
+      <li><code>ACCESS_NETWORK_STATE</code> および <code>com.android.vending.BILLING</code>：ネットワーク状態の確認と Google Play との通信のため、Google Play Billing ライブラリにより自動的に含まれます。</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>：マイクチューナー・基準音・ドローン再生時のローカル音声・オーディオフォーカス制御。</li>
       <li><code>VIBRATE</code>：音程が合ったときのバイブ通知。</li>
     </ul>
     <h2>6. お子様のプライバシー</h2>
@@ -281,7 +297,8 @@
     <h2>7. サポート・お問い合わせ</h2>
     <p>「問題を報告」はアプリ版・Android 版・機種名を自動入力したメール下書きを開きます（送信を押すまで送信されません）。連絡先：<a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。</p>
     <h2>8. GDPR に基づく権利</h2>
-    <p><strong>データ管理者：</strong>Lorenzo Zanini（イタリア）— <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。法的根拠：契約の履行および不正防止の正当な利益（GDPR 第 6(1)(b) 条・(f) 条）。保持期間：技術ログは最大30日間、サポートメールは対応完了まで。開示・削除の請求や、イタリアデータ保護機関（<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>）またはお住まいの地域の監督機関への申立てが可能です。</p>
+    <p><strong>データ管理者：</strong>Lorenzo Zanini（イタリア）— <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。法的根拠：契約の履行および不正防止の正当な利益（GDPR 第 6(1)(b) 条・(f) 条）。保持期間：技術ログ（IP含む）は最大30日間、サポートメールは対応完了まで。</p>
+    <p><strong>提供先と移転：</strong>(i) Google Cloud / Firebase（Google Ireland Ltd. / Google LLC、EU リージョン）、(ii) Google Play Billing および <code>datatransport</code> を担う Google LLC、(iii) サポートメールを任意に送信された場合における <code>lzsupportapp@protonmail.com</code> のメールプロバイダーである <strong>Proton AG</strong>（スイス、GDPR 第45条 EU–スイス十分性認定対象）。米国移転は Google 標準契約条項および EU–米国 DPF で保護されます。開示・削除の請求や、イタリアデータ保護機関（<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>）またはお住まいの地域の監督機関への申立てが可能です。</p>
   </section>
 
   <hr class="divider">
@@ -292,17 +309,18 @@
     <h2>1. 概述</h2>
     <p><strong>Accordario Tuner</strong> 是一款离线半音阶及多乐器调音器（弹拨、弓弦、管乐），内置听音参考、持续音与音准曲线。无需账号，无广告，无追踪。</p>
     <h2>2. 本地存储</h2>
-    <p>不收集任何个人信息。网络连接仅限于 Google Play Billing（在启动和恢复应用时查询商品价格和许可状态，免费用户亦同）以及第 4 节所述的 Pro 验证与内容更新服务。所有偏好设置（主题、语言、音名、自定义调弦、变调夹、415–466 Hz 基准音高、振动、曲线与持续音）仅保存在本机。参考音由本地实时合成。</p>
+    <p>不为广告、分析或用户画像收集个人信息。网络连接仅限于 Google Play Billing（在启动和恢复应用时查询商品价格和许可状态，免费用户亦同，包括第 5 节所述的内部技术诊断 <code>datatransport</code>）以及第 4 节所述的 Pro 验证与内容更新服务。所有偏好设置（主题、语言、音名、自定义调弦、变调夹、415–466 Hz 基准音高、振动、曲线与持续音）仅保存在本机。参考音由本地实时合成。</p>
     <p><strong>其他 Accordario 应用：</strong>“设置”中的“更多 Accordario 应用”仅在设备本地检查（通过仅限其余 4 款 Accordario 应用的 Android 包可见性）是否安装了这些应用，以便显示“打开”或“Google Play ↗”。此检查绝不会离开您的设备。</p>
     <h2>3. 麦克风权限 (<code>RECORD_AUDIO</code>)</h2>
-    <p><strong>仅在</strong>您主动启动麦克风调音时请求，仅在设备本地实时分析音高。</p>
+    <p><strong>仅在</strong>您主动启动麦克风调音时请求，仅在设备本地内存中实时分析音高。</p>
     <div class="note"><strong>不录音、不上传：</strong>麦克风音频绝不会被录制、保存或上传。</div>
     <h2>4. 应用内购买</h2>
-    <p>一次性购买 <strong>Accordario Tuner Pro</strong>（<code>accordario_tuner_pro</code>）由 <strong>Google Play Billing</strong> 依据 <a class="mail" href="https://policies.google.com/privacy">Google 隐私权政策</a>处理。启动和恢复应用时会查询本地化价格和购买状态（包括免费用户）。在首次激活 Pro 以及必要时（例如重新安装、应用更新需要新版 Pro 内容［若本地缓存过期，联网时每分钟最多重试一次］，或本地 Android Keystore 密钥重置时），应用会发送购买令牌和 <strong>Play Integrity</strong> 至 Firebase（欧盟区）以下载加密的 Pro 调弦目录；服务器仅保留技术日志（含 IP）最多 30 天。</p>
+    <p>一次性购买 <strong>Accordario Tuner Pro</strong>（<code>accordario_tuner_pro</code>）由 <strong>Google Play Billing</strong> 依据 <a class="mail" href="https://policies.google.com/privacy">Google 隐私权政策</a>处理。启动和恢复应用时会查询本地化价格和购买状态（包括免费用户）。在首次激活 Pro 以及必要时（例如重新安装、应用更新需要新版 Pro 内容［若本地缓存过期，联网时每分钟最多重试一次］，或本地 Android Keystore 密钥重置时），应用会发送购买令牌和 <strong>Google Play Integrity</strong> 加密令牌至 Firebase（Google Cloud 欧盟区），由服务器通过 Google 解密并核验以下载加密的 Pro 调弦目录；服务器仅保留技术日志（含 IP）最多 30 天。</p>
     <h2>5. 其他权限</h2>
     <ul>
-      <li><code>INTERNET</code>：用于 Google Play 结算（价格查询、购买与恢复）及 Pro 激活与内容更新验证。</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>：管理本地听音和持续音播放。</li>
+      <li><code>INTERNET</code>：用于 Google Play 结算（价格查询、购买与恢复）及 Pro 激活与内容更新验证（除 Google Play Billing 库内部技术诊断 <code>datatransport</code> 外，由 Google 按其隐私政策处理）。</li>
+      <li><code>ACCESS_NETWORK_STATE</code> 和 <code>com.android.vending.BILLING</code>：由 Google Play Billing 库自动包含，用于检测网络状态并与 Google Play 通信。</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>：管理本地麦克风调音、听音和持续音的音频焦点与播放。</li>
       <li><code>VIBRATE</code>：音准达成时的可选振动提示。</li>
     </ul>
     <h2>6. 儿童隐私</h2>
@@ -310,7 +328,8 @@
     <h2>7. 支持与联系方式</h2>
     <p>“报告问题”会打开您的邮件应用并预填草稿（包含应用版本、Android 版本和设备型号）；在您点击发送前不会发出任何信息。联系方式：<a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。</p>
     <h2>8. 您的 GDPR 权利</h2>
-    <p><strong>数据控制者：</strong>Lorenzo Zanini，意大利 — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。法律依据：履行合同及防范欺诈的合法利益（GDPR 第 6(1)(b) 条和 (f) 条）。保留期限：技术日志最多 30 天；支持邮件保留至问题解决。您可以请求访问或删除数据，并向意大利数据保护局（<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>）或当地监管机构投诉。</p>
+    <p><strong>数据控制者：</strong>Lorenzo Zanini，意大利 — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>。法律依据：履行合同及防范欺诈的合法利益（GDPR 第 6(1)(b) 条和 (f) 条）。保留期限：技术日志最多 30 天；支持邮件保留至问题解决。</p>
+    <p><strong>接收方与跨境传输：</strong>(i) Google Cloud / Firebase（Google Ireland Ltd. / Google LLC，欧盟区）；(ii) 负责 Google Play Billing 与 <code>datatransport</code> 的 Google LLC；(iii) 仅当您自愿发送支持邮件时，作为 <code>lzsupportapp@protonmail.com</code> 邮件服务商的 <strong>Proton AG</strong>（瑞士，受 GDPR 第 45 条欧盟—瑞士充分性认定保护）。向美国传输受 Google 标准合同条款及欧美 DPF 保护。您可以请求访问或删除数据，并向意大利数据保护局（<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>）或当地监管机构投诉。</p>
   </section>
 
   <hr class="divider">
@@ -321,17 +340,18 @@
     <h2>1. Общие сведения</h2>
     <p><strong>Accordario Tuner</strong> — автономный хроматический и мультиинструментальный тюнер (щипковые, смычковые, духовые) со слуховым эталоном, бурдоном и графиком строя. Без регистрации, рекламы и трекеров.</p>
     <h2>2. Локальное хранение</h2>
-    <p>Приложение не собирает персональные данные. Сетевые запросы ограничены Google Play Billing (проверка цены и статуса лицензии при запуске и возобновлении приложения, в том числе для бесплатных пользователей) и службой проверки/обновления контента Pro, описанной в разделе 4. Все настройки (тема, язык, обозначение нот, свои строи, каподастр, камертон 415–466 Гц, вибрация, график и бурдон) хранятся только на устройстве. Звуки синтезируются локально.</p>
+    <p>Приложение не собирает персональные данные для рекламы, аналитики или профилирования. Сетевые запросы ограничены Google Play Billing (проверка цены и статуса лицензии при запуске и возобновлении приложения, в том числе для бесплатных пользователей, включая внутреннюю техническую диагностику <code>datatransport</code> из раздела 5) и службой проверки/обновления контента Pro, описанной в разделе 4. Все настройки (тема, язык, обозначение нот, свои строи, каподастр, камертон 415–466 Гц, вибрация, график и бурдон) хранятся только на устройстве. Звуки синтезируются локально.</p>
     <p><strong>Другие приложения Accordario:</strong> раздел «Другие приложения Accordario» в Настройках проверяет только локально на устройстве (через видимость пакетов Android исключительно для 4 других приложений Accordario), установлены ли они, чтобы показать «Открыть» или «Google Play ↗». Эти данные никогда не покидают устройство.</p>
     <h2>3. Микрофон (<code>RECORD_AUDIO</code>)</h2>
-    <p>Запрашивается <strong>только</strong> при запуске тюнера. Звук анализируется исключительно локально в реальном времени.</p>
+    <p>Запрашивается <strong>только</strong> при запуске тюнера. Звук анализируется исключительно локально в памяти в реальном времени.</p>
     <div class="note"><strong>Без записи и передачи:</strong> аудио с микрофона никогда не записывается и не отправляется в сеть.</div>
     <h2>4. Покупки в приложении</h2>
-    <p>Разовая покупка <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) обрабатывается <strong>Google Play Billing</strong> по <a class="mail" href="https://policies.google.com/privacy">Политике конфиденциальности Google</a>. При запуске и возобновлении приложения Google Play Billing проверяет локализованную цену и статус покупки (в том числе для бесплатных пользователей). Для активации Pro — и повторно только при необходимости (переустановка, обновление контента Pro с повторной попыткой не чаще раза в минуту при наличии сети при устаревшем кэше, или сброс Android Keystore) — токен покупки и проверка <strong>Play Integrity</strong> отправляются на сервис Firebase (ЕС) для загрузки зашифрованных строёв Pro; сервер хранит только технические логи (с IP) до 30 дней.</p>
+    <p>Разовая покупка <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) обрабатывается <strong>Google Play Billing</strong> по <a class="mail" href="https://policies.google.com/privacy">Политике конфиденциальности Google</a>. При запуске и возобновлении приложения Google Play Billing проверяет локализованную цену и статус покупки (в том числе для бесплатных пользователей). Для активации Pro — и повторно только при необходимости (переустановка, обновление контента Pro с повторной попыткой не чаще раза в минуту при наличии сети при устаревшем кэше, или сброс Android Keystore) — приложение отправляет токен покупки и криптографический токен <strong>Google Play Integrity</strong> в службу Firebase (Google Cloud, ЕС), которая расшифровывает и проверяет его через Google для загрузки зашифрованных строёв Pro; сервер хранит только технические логи (с IP) до 30 дней.</p>
     <h2>5. Прочие разрешения</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (цена, покупка и восстановление) и активация/обновление Pro.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: управление локальным воспроизведением эталонов и бурдона.</li>
+      <li><code>INTERNET</code>: Google Play Billing (цена, покупка и восстановление) и активация/обновление Pro, за исключением внутренней технической диагностики Google Play Billing (<code>datatransport</code>), обрабатываемой Google согласно его Политике конфиденциальности.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> и <code>com.android.vending.BILLING</code>: автоматически включаются библиотекой Google Play Billing для проверки сети и связи с Google Play.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: управление локальным воспроизведением и аудиофокусом для тюнера, эталонов и бурдона.</li>
       <li><code>VIBRATE</code>: опциональная вибрация при точной настройке.</li>
     </ul>
     <h2>6. Дети</h2>
@@ -339,7 +359,8 @@
     <h2>7. Поддержка и контакты</h2>
     <p>«Сообщить о проблеме» открывает почтовое приложение с черновиком (версия приложения, Android и модель устройства); ничего не отправляется, пока вы не нажмёте «Отправить». Контакт: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Ваши права (GDPR)</h2>
-    <p><strong>Контролёр данных:</strong> Lorenzo Zanini, Италия — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Правовое основание: исполнение договора и законный интерес по предотвращению мошенничества (ст. 6(1)(b) и (f) GDPR). Хранение: технические логи до 30 дней; письма поддержки до решения вопроса. Вы вправе запросить доступ или удаление данных, а также подать жалобу в итальянский орган Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) или местный надзорный орган.</p>
+    <p><strong>Контролёр данных:</strong> Lorenzo Zanini, Италия — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Правовое основание: исполнение договора и законный интерес по предотвращению мошенничества (ст. 6(1)(b) и (f) GDPR) для токена покупки, криптографического токена Play Integrity (проверяемого сервером через Google), технических логов (до 30 дней) и писем поддержки (до решения вопроса).</p>
+    <p><strong>Получатели и передача:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, ЕС); (ii) Google LLC для Google Play Billing и <code>datatransport</code>; (iii) <strong>Proton AG</strong> (Швейцария, решение ЕС о достаточности по ст. 45 GDPR) как почтовый провайдер <code>lzsupportapp@protonmail.com</code> только при добровольной отправке письма в поддержку. Передача в США защищена SCC Google и EU–US DPF. Вы вправе запросить доступ или удаление данных, а также подать жалобу в итальянский орган Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) или местный надзорный орган.</p>
   </section>
 
   <hr class="divider">
@@ -350,25 +371,27 @@
     <h2>1. Gambaran Umum</h2>
     <p><strong>Accordario Tuner</strong> adalah tuner kromatik dan multi-instrumen offline (petik, gesek, tiup) dengan nada referensi, generator drone, dan grafik intonasi. Tanpa akun, tanpa iklan, dan tanpa pelacakan.</p>
     <h2>2. Penyimpanan Lokal</h2>
-    <p>Tidak ada data pribadi yang dikumpulkan. Koneksi jaringan terbatas pada Google Play Billing (yang memeriksa harga dan status lisensi saat aplikasi dibuka atau dilanjutkan, termasuk bagi pengguna gratis) serta layanan verifikasi/pembaruan konten Pro di bagian 4. Semua preferensi (tema, bahasa, notasi, stem kustom, kapo, A4 415–466 Hz, getar, grafik, dan drone) tersimpan hanya di perangkat Anda. Suara referensi disintesis secara lokal.</p>
+    <p>Tidak ada data pribadi yang dikumpulkan untuk iklan, analitik, atau pembuatan profil. Koneksi jaringan terbatas pada Google Play Billing (yang memeriksa harga dan status lisensi saat aplikasi dibuka atau dilanjutkan, termasuk bagi pengguna gratis, beserta diagnostik teknis internal <code>datatransport</code> di bagian 5) serta layanan verifikasi/pembaruan konten Pro di bagian 4. Semua preferensi (tema, bahasa, notasi, stem kustom, kapo, A4 415–466 Hz, getar, grafik, dan drone) tersimpan hanya di perangkat Anda. Suara referensi disintesis secara lokal.</p>
     <p><strong>Aplikasi Accordario lainnya:</strong> bagian “Aplikasi Accordario lainnya” di Pengaturan hanya memeriksa secara lokal di perangkat (melalui visibilitas paket Android khusus untuk 4 aplikasi Accordario lainnya) apakah aplikasi tersebut terpasang untuk menampilkan “Buka” atau “Google Play ↗”. Pemeriksaan ini tidak pernah keluar dari perangkat Anda.</p>
     <h2>3. Izin Mikrofon (<code>RECORD_AUDIO</code>)</h2>
-    <p>Diminta <strong>hanya</strong> saat Anda menekan Mulai di mode Mikrofon. Audio diproses secara real-time di perangkat.</p>
+    <p>Diminta <strong>hanya</strong> saat Anda menekan Mulai di mode Mikrofon. Audio diproses secara real-time hanya di memori perangkat.</p>
     <div class="note"><strong>Tanpa rekaman atau unggahan:</strong> audio mikrofon tidak pernah direkam atau dikirim ke jaringan.</div>
     <h2>4. Pembelian Dalam Aplikasi</h2>
-    <p>Pembelian satu kali opsional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) diproses oleh <strong>Google Play Billing</strong> sesuai <a class="mail" href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>. Saat aplikasi dibuka atau dilanjutkan, Google Play Billing memeriksa harga lokal dan status pembelian (termasuk bagi pengguna gratis). Untuk aktivasi Pro — dan kembali hanya bila diperlukan (pemasangan ulang, pembaruan konten Pro dengan percobaan ulang maksimal sekali per menit saat online jika cache usang, atau reset Android Keystore) — token pembelian dan <strong>Play Integrity</strong> dikirim ke layanan Firebase (UE) guna mengunduh katalog stem Pro terenkripsi; server hanya menyimpan log teknis (termasuk IP) hingga 30 hari.</p>
+    <p>Pembelian satu kali opsional <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) diproses oleh <strong>Google Play Billing</strong> sesuai <a class="mail" href="https://policies.google.com/privacy">Kebijakan Privasi Google</a>. Saat aplikasi dibuka atau dilanjutkan, Google Play Billing memeriksa harga lokal dan status pembelian (termasuk bagi pengguna gratis). Untuk aktivasi Pro — dan kembali hanya bila diperlukan (pemasangan ulang, pembaruan konten Pro dengan percobaan ulang maksimal sekali per menit saat online jika cache usang, atau reset Android Keystore) — aplikasi mengirim token pembelian dan token kriptografis <strong>Google Play Integrity</strong> ke layanan Firebase (Google Cloud, UE), yang mendekripsi dan memverifikasinya bersama Google guna mengunduh katalog stem Pro terenkripsi; server hanya menyimpan log teknis (termasuk IP) hingga 30 hari.</p>
     <h2>5. Izin Lainnya</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (harga, pembelian, pemulihan) dan aktivasi/pembaruan Pro.</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: mengelola pemutaran lokal untuk nada referensi dan drone.</li>
-      <li><code>VIBRATE</code>: getaran opsional saat nada selaras.</li>
+      <li><code>INTERNET</code>: Google Play Billing (harga, pembelian, pemulihan) dan verifikasi aktivasi/pembaruan Pro, selain diagnostik teknis internal Google Play Billing (<code>datatransport</code>) yang ditangani Google sesuai Kebijakan Privasi Google.</li>
+      <li><code>ACCESS_NETWORK_STATE</code> dan <code>com.android.vending.BILLING</code>: disertakan otomatis oleh pustaka Google Play Billing untuk mendeteksi jaringan dan berkomunikasi dengan Google Play.</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: mengatur pemutaran dan fokus audio lokal untuk tuner mikrofon, nada referensi, dan drone.</li>
+      <li><code>VIBRATE</code>: getaran opsional saat nada terdeteksi tepat.</li>
     </ul>
     <h2>6. Privasi Anak</h2>
-    <p>Aplikasi ini tidak mengumpulkan data pribadi dari siapa pun, termasuk anak di bawah 13 tahun.</p>
+    <p>Kami tidak secara sengaja mengumpulkan informasi pribadi dari siapa pun, termasuk anak di bawah 13 tahun.</p>
     <h2>7. Dukungan &amp; Kontak</h2>
-    <p>“Laporkan masalah” membuka aplikasi email Anda dengan draf terisi otomatis (versi aplikasi, versi Android, dan model perangkat); tidak ada yang dikirim sampai Anda menekan Kirim. Kontak: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
+    <p>“Laporkan masalah” membuka aplikasi email Anda dengan draf terisi (versi aplikasi, versi Android, dan model perangkat); tidak ada yang dikirim sebelum Anda mengetuk Kirim. Kontak: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>.</p>
     <h2>8. Hak Anda (GDPR)</h2>
-    <p><strong>Pengendali data:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Dasar hukum: pelaksanaan kontrak dan kepentingan sah pencegahan penipuan (Pasal 6(1)(b) dan (f) GDPR). Penyimpanan: log teknis hingga 30 hari; email dukungan hingga masalah terselesaikan. Anda berhak meminta akses atau penghapusan, maupun mengajukan keluhan ke Garante Italia (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) atau otoritas setempat.</p>
+    <p><strong>Pengendali data:</strong> Lorenzo Zanini, Italia — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>. Dasar hukum: pelaksanaan kontrak dan kepentingan sah untuk pencegahan penipuan (Pasal 6(1)(b) dan (f) GDPR) untuk token pembelian, token kriptografis Play Integrity (diverifikasi di server bersama Google), log teknis (hingga 30 hari), dan email dukungan (hingga selesai).</p>
+    <p><strong>Penerima dan transfer:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, UE); (ii) Google LLC untuk Google Play Billing dan <code>datatransport</code>; (iii) <strong>Proton AG</strong> (Swiss, keputusan kecukupan UE–Swiss Pasal 45 GDPR) sebagai penyedia email <code>lzsupportapp@protonmail.com</code> hanya jika Anda mengirim email dukungan. Transfer ke AS dilindungi SCC Google dan EU–US DPF. Anda dapat meminta akses atau penghapusan, atau melapor ke otoritas Italia Garante (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) atau otoritas lokal Anda.</p>
   </section>
 
   <hr class="divider">
@@ -379,17 +402,18 @@
     <h2>1. परिचय</h2>
     <p><strong>Accordario Tuner</strong> एक ऑफ़लाइन क्रोमैटिक और मल्टी-इंस्ट्रूमेंट ट्यूनर (तंतु, धनुष और सुषिर वाद्य) है जिसमें सुनकर ट्यूनिंग, ड्रोन जनरेटर और पिच ग्राफ़ शामिल हैं। इसमें कोई खाता, विज्ञापन या ट्रैकिंग नहीं है।</p>
     <h2>2. स्थानीय संग्रहण</h2>
-    <p>कोई व्यक्तिगत डेटा एकत्र नहीं किया जाता। नेटवर्क कनेक्शन केवल Google Play Billing (जो ऐप खुलने और फिर से शुरू होने पर मूल्य व लाइसेंस स्थिति की जाँच करता है, निःशुल्क उपयोगकर्ताओं के लिए भी) और अनुभाग 4 में वर्णित Pro सत्यापन/सामग्री अपडेट सेवा तक सीमित हैं। सभी प्राथमिकताएँ (थीम, भाषा, सुर नाम, कस्टम ट्यूनिंग, कैपो, 415–466 Hz मानक सुर, वाइब्रेशन, ग्राफ़ और ड्रोन) केवल आपके डिवाइस पर सहेजी जाती हैं। ध्वनियाँ स्थानीय रूप से तैयार होती हैं।</p>
+    <p>विज्ञापन, एनालिटिक्स या प्रोफ़ाइलिंग के लिए कोई व्यक्तिगत डेटा एकत्र नहीं किया जाता। नेटवर्क कनेक्शन केवल Google Play Billing (जो ऐप खुलने और फिर से शुरू होने पर मूल्य व लाइसेंस स्थिति की जाँच करता है, निःशुल्क उपयोगकर्ताओं के लिए भी, अनुभाग 5 के आंतरिक तकनीकी डायग्नोस्टिक्स <code>datatransport</code> सहित) और अनुभाग 4 में वर्णित Pro सत्यापन/सामग्री अपडेट सेवा तक सीमित हैं। सभी प्राथमिकताएँ (थीम, भाषा, सुर नाम, कस्टम ट्यूनिंग, कैपो, 415–466 Hz मानक सुर, वाइब्रेशन, ग्राफ़ और ड्रोन) केवल आपके डिवाइस पर सहेजी जाती हैं। ध्वनियाँ स्थानीय रूप से तैयार होती हैं।</p>
     <p><strong>अन्य Accordario ऐप्स:</strong> सेटिंग्स में “अन्य Accordario ऐप्स” अनुभाग केवल आपके डिवाइस पर स्थानीय रूप से (केवल 4 अन्य Accordario ऐप्स के लिए सीमित Android पैकेज दृश्यता द्वारा) जाँचता है कि वे इंस्टॉल हैं या नहीं ताकि “खोलें” या “Google Play ↗” दिखाया जा सके। यह जानकारी कभी डिवाइस से बाहर नहीं भेजी जाती।</p>
     <h2>3. माइक्रोफ़ोन अनुमति (<code>RECORD_AUDIO</code>)</h2>
-    <p>माइक्रोफ़ोन एक्सेस <strong>केवल</strong> तभी माँगा जाता है जब आप माइक्रोफ़ोन ट्यूनर शुरू करते हैं। ऑडियो केवल डिवाइस पर रीयल टाइम में विश्लेषित होता है।</p>
+    <p>माइक्रोफ़ोन एक्सेस <strong>केवल</strong> तभी माँगा जाता है जब आप माइक्रोफ़ोन ट्यूनर शुरू करते हैं। ऑडियो केवल डिवाइस की मेमोरी में रीयल टाइम में विश्लेषित होता है।</p>
     <div class="note"><strong>कोई रिकॉर्डिंग या अपलोड नहीं:</strong> माइक्रोफ़ोन ऑडियो कभी रिकॉर्ड या नेटवर्क पर भेजा नहीं जाता।</div>
     <h2>4. इन-ऐप खरीदारी</h2>
-    <p>वैकल्पिक एक-बार की खरीदारी <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) <a class="mail" href="https://policies.google.com/privacy">Google गोपनीयता नीति</a> के अंतर्गत <strong>Google Play Billing</strong> द्वारा संसाधित होती है। ऐप खुलने और फिर से शुरू होने पर Google Play Billing स्थानीय मूल्य और खरीदारी स्थिति की जाँच करता है (निःशुल्क उपयोगकर्ताओं के लिए भी)। Pro सक्रिय करने — और आवश्यकता होने पर पुनः सत्यापन (पुनः इंस्टॉल, नई Pro सामग्री अपडेट [पुराना कैश होने पर ऑनलाइन रहते हुए प्रति मिनट अधिकतम एक पुनः प्रयास], या स्थानीय Android Keystore रीसेट) — के लिए खरीदारी टोकन और <strong>Play Integrity</strong> Firebase (EU) सर्वर को भेजा जाता है; सर्वर केवल तकनीकी लॉग (IP सहित) अधिकतम 30 दिनों तक रखता है।</p>
+    <p>वैकल्पिक एक-बार की खरीदारी <strong>Accordario Tuner Pro</strong> (<code>accordario_tuner_pro</code>) <a class="mail" href="https://policies.google.com/privacy">Google गोपनीयता नीति</a> के अंतर्गत <strong>Google Play Billing</strong> द्वारा संसाधित होती है। ऐप खुलने और फिर से शुरू होने पर Google Play Billing स्थानीय मूल्य और खरीदारी स्थिति की जाँच करता है (निःशुल्क उपयोगकर्ताओं के लिए भी)। Pro सक्रिय करने — और आवश्यकता होने पर पुनः सत्यापन (पुनः इंस्टॉल, नई Pro सामग्री अपडेट [पुराना कैश होने पर ऑनलाइन रहते हुए प्रति मिनट अधिकतम एक पुनः प्रयास], या स्थानीय Android Keystore रीसेट) — के लिए ऐप खरीदारी टोकन और एन्क्रिप्टेड <strong>Google Play Integrity</strong> टोकन Firebase (Google Cloud, EU) सर्वर को भेजता है, जो Google के साथ उसे डिक्रिप्ट व सत्यापित करके एन्क्रिप्टेड Pro ट्यूनिंग डेटा देता है; सर्वर केवल तकनीकी लॉग (IP सहित) अधिकतम 30 दिनों तक रखता है।</p>
     <h2>5. अन्य अनुमतियाँ</h2>
     <ul>
-      <li><code>INTERNET</code>: Google Play Billing (मूल्य, खरीदारी, पुनर्स्थापना) और Pro सक्रियण/सामग्री अपडेट सत्यापन के लिए।</li>
-      <li><code>MODIFY_AUDIO_SETTINGS</code>: संदर्भ ध्वनियों और ड्रोन के स्थानीय ऑडियो नियंत्रण के लिए।</li>
+      <li><code>INTERNET</code>: Google Play Billing (मूल्य, खरीदारी, पुनर्स्थापना) और Pro सक्रियण/सामग्री अपडेट सत्यापन के लिए, Google Play Billing के आंतरिक तकनीकी डायग्नोस्टिक्स (<code>datatransport</code>, जिसे Google अपनी गोपनीयता नीति के अनुसार संभालता है) को छोड़कर।</li>
+      <li><code>ACCESS_NETWORK_STATE</code> और <code>com.android.vending.BILLING</code>: नेटवर्क उपलब्धता जाँचने और Google Play से संवाद के लिए Google Play Billing लाइब्रेरी द्वारा स्वचालित रूप से शामिल।</li>
+      <li><code>MODIFY_AUDIO_SETTINGS</code>: माइक्रोफ़ोन ट्यूनर, संदर्भ ध्वनियों और ड्रोन के स्थानीय ऑडियो व फ़ोकस नियंत्रण के लिए।</li>
       <li><code>VIBRATE</code>: सुर सही होने पर वैकल्पिक वाइब्रेशन के लिए।</li>
     </ul>
     <h2>6. बच्चों की गोपनीयता</h2>
@@ -397,7 +421,8 @@
     <h2>7. सहायता और संपर्क</h2>
     <p>“समस्या की रिपोर्ट करें” आपके ईमेल ऐप में पहले से भरा ड्राफ़्ट खोलता है (ऐप संस्करण, Android संस्करण और डिवाइस मॉडल); जब तक आप भेजें न दबाएँ, कुछ नहीं भेजा जाता। संपर्क: <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>।</p>
     <h2>8. आपके अधिकार (GDPR)</h2>
-    <p><strong>डेटा नियंत्रक:</strong> Lorenzo Zanini, इटली — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>। कानूनी आधार: अनुबंध का निष्पादन और धोखाधड़ी रोकथाम में वैध हित (अनुच्छेद 6(1)(b) और (f) GDPR)। संग्रहण अवधि: तकनीकी लॉग अधिकतम 30 दिन; सहायता ईमेल समाधान होने तक। आप डेटा पहुँच या विलोपन का अनुरोध कर सकते हैं और इटालियन डेटा प्रोटेक्शन अथॉरिटी (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) या अपने स्थानीय प्राधिकरण में शिकायत दर्ज कर सकते हैं।</p>
+    <p><strong>डेटा नियंत्रक:</strong> Lorenzo Zanini, इटली — <a class="mail" href="mailto:lzsupportapp@protonmail.com">lzsupportapp@protonmail.com</a>। कानूनी आधार: अनुबंध का निष्पादन और धोखाधड़ी रोकथाम में वैध हित (अनुच्छेद 6(1)(b) और (f) GDPR) खरीदारी टोकन, एन्क्रिप्टेड Play Integrity टोकन (सर्वर द्वारा Google से सत्यापित), तकनीकी लॉग (अधिकतम 30 दिन) और सहायता ईमेल (समाधान होने तक) के लिए।</p>
+    <p><strong>प्राप्तकर्ता और स्थानांतरण:</strong> (i) Google Cloud / Firebase (Google Ireland Ltd. / Google LLC, EU); (ii) Google Play Billing और <code>datatransport</code> के लिए Google LLC; (iii) केवल स्वेच्छा से सहायता ईमेल भेजने पर <code>lzsupportapp@protonmail.com</code> के ईमेल प्रदाता के रूप में <strong>Proton AG</strong> (स्विट्ज़रलैंड, GDPR अनुच्छेद 45 EU–स्विट्ज़रलैंड पर्याप्तता निर्णय)। अमेरिका स्थानांतरण Google SCC और EU–US DPF द्वारा सुरक्षित है। आप डेटा पहुँच या विलोपन का अनुरोध कर सकते हैं और इटालियन डेटा प्रोटेक्शन अथॉरिटी (<a class="mail" href="https://www.garanteprivacy.it">www.garanteprivacy.it</a>) या अपने स्थानीय प्राधिकरण में शिकायत दर्ज कर सकते हैं।</p>
   </section>
 </main>
 <script>
@@ -420,25 +445,26 @@
     return LANGS.indexOf(b)>=0?b:null;
   }
   function detect(){
-    var h=normLang(window.location.hash.replace(/^#/,''));
-    if(h)return h;
     try{
       var q=new URLSearchParams(window.location.search).get('lang');
       var fq=normLang(q);
       if(fq)return fq;
     }catch(e){}
+    var h=normLang(window.location.hash.replace(/^#/,''));
+    if(h)return h;
     var ls=(navigator.languages&&navigator.languages.length)?navigator.languages:[navigator.language||'en'];
     for(var i=0;i<ls.length;i++){var m=normLang(ls[i]);if(m&&m!=='all')return m;}
     return 'en';
   }
-  function apply(lang,push){
+  function applyLang(lang,push){
     var target=normLang(lang)||'en',all=target==='all';
     sections.forEach(function(s){s.hidden=!all&&s.id!==target;});
     dividers.forEach(function(d){d.hidden=!all;});
     Array.prototype.forEach.call(nav.querySelectorAll('[data-lang]'),function(el){
       var on=el.getAttribute('data-lang')===target;
       el.classList.toggle('is-active',on);
-      el.setAttribute('aria-current',on?'true':'false');
+      if(on)el.setAttribute('aria-current','true');
+      else el.removeAttribute('aria-current');
     });
     if(titleEl&&TITLES[target]){titleEl.textContent=TITLES[target];document.title=TITLES[target]+' — Accordario Tuner';}
     if(allLink&&ALL_LABELS[target])allLink.textContent=ALL_LABELS[target];
@@ -453,15 +479,22 @@
           nextUrl=u.pathname+u.search+u.hash;
         }
         history.replaceState(null,'',nextUrl);
-      }catch(e){window.location.hash=target;}
+      }catch(e){if(window.location.hash!=='#'+target)window.location.hash=target;}
+    }
+    if(!all&&typeof window.scrollTo==='function'){
+      window.scrollTo(0,0);
+      if(typeof requestAnimationFrame==='function'){
+        requestAnimationFrame(function(){window.scrollTo(0,0);});
+      }
     }
   }
   nav.addEventListener('click',function(e){
     var b=e.target.closest('[data-lang]');if(!b)return;
-    e.preventDefault();apply(b.getAttribute('data-lang'),true);
+    e.preventDefault();applyLang(b.getAttribute('data-lang'),true);
   });
-  window.addEventListener('hashchange',function(){var h=normLang(window.location.hash.replace(/^#/,''));if(h)apply(h,true);});
-  apply(detect(),false);
+  window.addEventListener('hashchange',function(){var h=normLang(window.location.hash.replace(/^#/,''));if(h)applyLang(h,true);});
+  var initial=detect();
+  applyLang(initial,true);
 })();
 </script>
 </body>
