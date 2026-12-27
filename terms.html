@@ -62,7 +62,7 @@
   </div>
 
   <h1 id="pageTitle">Terms of Service</h1>
-  <p class="meta">App: <strong id="appNameMeta">Accordario Tuner</strong> (<code>it.accordario.tuner</code>) &middot; Developer: <strong>Lorenzo Zanini</strong> &middot; Last updated: 2026-12-22</p>
+  <p class="meta">App: <strong id="appNameMeta">Accordario Tuner</strong> (<code>it.accordario.tuner</code>) &middot; Developer: <strong>Lorenzo Zanini</strong> &middot; Last updated: 2026-12-27</p>
 
   <nav class="lang-nav" id="langNav" aria-label="Language">
     <a href="#en" data-lang="en">English</a>
@@ -506,13 +506,13 @@
   }
 
   function detectLang() {
-    const fromHash = normalizeLang(location.hash.replace(/^#/, ''));
-    if (fromHash) return fromHash;
     try {
       const q = new URLSearchParams(location.search).get('lang');
       const fromQuery = normalizeLang(q);
       if (fromQuery) return fromQuery;
     } catch (_) {}
+    const fromHash = normalizeLang(location.hash.replace(/^#/, ''));
+    if (fromHash) return fromHash;
     const list = Array.isArray(navigator.languages) && navigator.languages.length
       ? navigator.languages
       : [navigator.language || 'en'];
@@ -557,6 +557,12 @@
         try { location.hash = effective; } catch (__) {}
       }
     }
+    if (!showAll && typeof window.scrollTo === 'function') {
+      window.scrollTo(0, 0);
+      if (typeof requestAnimationFrame === 'function') {
+        requestAnimationFrame(() => window.scrollTo(0, 0));
+      }
+    }
   }
 
   if (nav) {
@@ -572,7 +578,8 @@
     if (h) applyLang(h, true);
   });
 
-  applyLang(detectLang(), false);
+  const initial = detectLang();
+  applyLang(initial, true);
 })();
 </script>
 </body>
